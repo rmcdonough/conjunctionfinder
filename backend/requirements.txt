@@ -3,7 +3,7 @@ uvicorn[standard]==0.34.0
 mangum==0.22.0
 pyswisseph==2.10.3.2
 numpy==2.5.3
-timezonefinder==6.5.8
+timezonefinder==9.2.0
 geopy==2.5.0
 pydantic==2.13.5
 pytest==9.0.3
