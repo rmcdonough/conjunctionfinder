@@ -152,6 +152,24 @@ export class AstrologyStack extends cdk.Stack {
       }),
     };
 
+    // Default-route throttle, applied to every route on this stage (every
+    // method under /api/*, including the ones that proxy a free-text place
+    // name to Nominatim for geocoding — see backend/app/location.py). Two of
+    // those routes have no auth and no per-caller key, so an unthrottled API
+    // forwards an abusive client's volume straight through to Nominatim
+    // under this app's fixed GEOCODER_USER_AGENT, risking that user agent
+    // getting rate-limited/banned upstream for every legitimate caller too,
+    // not just this one Lambda getting hammered. 10 req/s steady-state with
+    // a burst of 20 comfortably covers normal browsing (the frontend fires
+    // at most a couple of concurrent requests per search) while still
+    // capping sustained abuse; these are deliberately far below the
+    // account-level API Gateway default throttle (10000 rps / 5000 burst),
+    // which is sized for many tenants, not this one low-traffic project.
+    defaultStage.defaultRouteSettings = {
+      throttlingRateLimit: 10,
+      throttlingBurstLimit: 20,
+    };
+
     // HttpApi's generated domain, without the scheme — HttpOrigin wants a
     // bare hostname. apiEndpoint looks like "https://abc123.execute-api.
     // ca-central-1.amazonaws.com"; defaultStage exists automatically (HttpApi

@@ -251,8 +251,13 @@ def conjunctions_ics(
 @app.get("/api/conjunction-event.ics")
 def conjunction_event_ics(
     transiting_body: Annotated[TransitingBody, Query()],
-    natal_key: Annotated[str, Query(description="e.g. '1st House', 'Chiron'")],
-    natal_label: Annotated[str, Query(description="e.g. '25\u00b016\u203200\u2033 Leo'")],
+    natal_key: Annotated[
+        str, Query(description="e.g. '1st House', 'Chiron'", max_length=200)
+    ],
+    natal_label: Annotated[
+        str,
+        Query(description="e.g. '25\u00b016\u203200\u2033 Leo'", max_length=200),
+    ],
     utc: Annotated[str, Query(description="ISO 8601 UTC timestamp of the conjunction")],
 ) -> PlainTextResponse:
     """A single conjunction event as a downloadable .ics file.

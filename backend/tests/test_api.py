@@ -318,6 +318,22 @@ def test_conjunction_event_ics_rejects_bad_body():
     assert r.status_code == 422
 
 
+def test_conjunction_event_ics_rejects_oversized_natal_key():
+    r = client.get(
+        "/api/conjunction-event.ics",
+        params={**EVENT_ICS_PARAMS, "natal_key": "x" * 201},
+    )
+    assert r.status_code == 422
+
+
+def test_conjunction_event_ics_rejects_oversized_natal_label():
+    r = client.get(
+        "/api/conjunction-event.ics",
+        params={**EVENT_ICS_PARAMS, "natal_label": "x" * 201},
+    )
+    assert r.status_code == 422
+
+
 def test_conjunction_event_ics_requires_all_params():
     params = {k: v for k, v in EVENT_ICS_PARAMS.items() if k != "natal_key"}
     r = client.get("/api/conjunction-event.ics", params=params)
