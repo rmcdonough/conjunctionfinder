@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AssumeCDKBootstrapRoles",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": [
+        "arn:aws:iam::306547334964:role/cdk-hnb659fds-deploy-role-306547334964-ca-central-1",
+        "arn:aws:iam::306547334964:role/cdk-hnb659fds-file-publishing-role-306547334964-ca-central-1",
+        "arn:aws:iam::306547334964:role/cdk-hnb659fds-image-publishing-role-306547334964-ca-central-1",
+        "arn:aws:iam::306547334964:role/cdk-hnb659fds-lookup-role-306547334964-ca-central-1"
+      ]
+    },
+    {
+      "Sid": "ResolveOwnIdentity",
+      "Effect": "Allow",
+      "Action": "sts:GetCallerIdentity",
+      "Resource": "*"
+    },
+    {
+      "Sid": "CheckBootstrapVersion",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "arn:aws:ssm:ca-central-1:306547334964:parameter/cdk-bootstrap/hnb659fds/version"
+    },
+    {
+      "Sid": "ReadOwnProjectStackStatus",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:DescribeStackResources",
+        "cloudformation:ListStackResources",
+        "cloudformation:GetTemplate"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ca-central-1:306547334964:stack/AstrologyConjunctionFinder/*",
+        "arn:aws:cloudformation:ca-central-1:306547334964:stack/CDKToolkit/*"
+      ]
+    }
+  ]
+}
